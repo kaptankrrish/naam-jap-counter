@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* 1. Saffron & Warm Cream */
+[data-theme="saffron"] {
+  --bg-base: #FDF8F0;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-subtle: rgba(244, 232, 214, 0.72);
+  --bg-input: #FFFFFF;
+  --border: rgba(146, 86, 32, 0.16);
+  --border-glow: rgba(217, 107, 39, 0.45);
+  --text-primary: #2D180A;
+  --text-secondary: #6F4E37;
+  --text-muted: #9C7C63;
+  --accent: #D96B27;
+  --accent-2: #C59B27;
+  --accent-soft: rgba(217, 107, 39, 0.12);
+  --glow: rgba(217, 107, 39, 0.35);
+  --ring-track: rgba(146, 86, 32, 0.12);
+  --aura-1: rgba(234, 136, 56, 0.18);
+  --aura-2: rgba(197, 155, 39, 0.16);
+}
+
+/* 2. Midnight Meditation */
+[data-theme="midnight"] {
+  --bg-base: #070B19;
+  --bg-card: rgba(15, 23, 42, 0.78);
+  --bg-subtle: rgba(30, 41, 59, 0.72);
+  --bg-input: rgba(11, 17, 32, 0.9);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-glow: rgba(245, 158, 11, 0.5);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent: #F59E0B;
+  --accent-2: #818CF8;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --glow: rgba(245, 158, 11, 0.35);
+  --ring-track: rgba(148, 163, 184, 0.14);
+  --aura-1: rgba(99, 102, 241, 0.22);
+  --aura-2: rgba(245, 158, 11, 0.16);
+}
+
+/* 3. AMOLED Pure Black */
+[data-theme="amoled"] {
+  --bg-base: #000000;
+  --bg-card: rgba(10, 10, 12, 0.95);
+  --bg-subtle: rgba(22, 22, 26, 0.9);
+  --bg-input: #000000;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(234, 179, 8, 0.55);
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #EAB308;
+  --accent-2: #F97316;
+  --accent-soft: rgba(234, 179, 8, 0.14);
+  --glow: rgba(234, 179, 8, 0.32);
+  --ring-track: rgba(255, 255, 255, 0.10);
+  --aura-1: rgba(234, 179, 8, 0.08);
+  --aura-2: rgba(249, 115, 22, 0.06);
+}
+
+html, body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  overscroll-behavior-y: contain;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes mantraBreath {
+  0% {
+    transform: scale(1);
+    text-shadow: 0 0 0 transparent;
+  }
+  40% {
+    transform: scale(1.06);
+    text-shadow: 0 0 28px var(--glow);
+  }
+  100% {
+    transform: scale(1);
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+.animate-mantra-pulse {
+  animation: mantraBreath 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Remove number input spinners for clean precision fields */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
